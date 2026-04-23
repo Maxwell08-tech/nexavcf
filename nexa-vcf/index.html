@@ -1,0 +1,515 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nexa VCF | Connect • Share • Grow</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+      color: #eef5ff;
+      min-height: 100vh;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Glassmorphism + Neon core */
+    .glass-card {
+      background: rgba(10, 20, 30, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5), 0 0 12px rgba(0, 255, 255, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff8;
+    }
+
+    .btn-neon {
+      background: linear-gradient(95deg, #00c9ff, #00a2ff);
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2.5rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 0 8px #0ff;
+    }
+
+    .btn-neon:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 18px #0ff;
+      background: linear-gradient(95deg, #0af, #0cf);
+    }
+
+    .btn-outline-cyan {
+      background: transparent;
+      border: 1.5px solid #0ff;
+      color: #0ff;
+      border-radius: 2rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-outline-cyan:hover {
+      background: #0ff1a;
+      box-shadow: 0 0 10px #0ff;
+    }
+
+    input, .admin-input {
+      background: rgba(0, 20, 30, 0.7);
+      border: 1px solid #2c5f6e;
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      color: white;
+      width: 100%;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #0ff;
+      box-shadow: 0 0 12px #0ff6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* header & logo */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #aaf0ff;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* counter glow */
+    .counter-box {
+      background: #07161fb3;
+      border-radius: 2rem;
+      padding: 0.5rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: bold;
+      font-size: 1.6rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .recent-list {
+      list-style: none;
+      margin-top: 0.8rem;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .recent-list li {
+      background: #0a1a1f80;
+      margin: 0.5rem 0;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      border-left: 4px solid #0ff;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* admin panel hidden */
+    .admin-panel {
+      display: none;
+      margin-top: 3rem;
+      padding: 1.8rem;
+      border-radius: 2rem;
+    }
+
+    .admin-visible {
+      display: block;
+    }
+
+    .contacts-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #07161faa;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .contacts-table th, .contacts-table td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #2c5f6e;
+    }
+
+    .delete-btn {
+      background: #ff3366aa;
+      border: none;
+      color: white;
+      border-radius: 2rem;
+      padding: 0.3rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .whatsapp-share {
+      background: #25D366;
+      color: black;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .counter-box {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <div class="hero">
+    <div>
+      <div class="logo"><i class="fas fa-id-card"></i> Nexa VCF</div>
+      <div class="tagline">Connect • Share • Grow</div>
+    </div>
+    <div>
+      <button id="joinNowBtn" class="btn-neon"><i class="fas fa-user-plus"></i> Join Now</button>
+    </div>
+  </div>
+
+  <!-- main call to action + submission -->
+  <div class="glass-card" style="margin: 2rem 0; padding: 2rem;">
+    <h2><i class="fas fa-share-alt"></i> Become part of Nexa network</h2>
+    <p style="margin-bottom: 1.2rem;">Submit your contact & grow the collective VCF.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <div style="flex:1"><input type="text" id="userName" placeholder="Full Name (e.g., Alex Mwangi)" autocomplete="off"></div>
+      <div style="flex:1"><input type="tel" id="userPhone" placeholder="Phone (+2547XXXXXXXX)" autocomplete="off"></div>
+      <div><button id="submitContactBtn" class="btn-neon"><i class="fas fa-save"></i> Submit</button></div>
+    </div>
+    <div id="submitFeedback" style="margin-top: 1rem; font-size:0.9rem;"></div>
+  </div>
+
+  <!-- live counter + recent users -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem;">
+    <div class="counter-box">
+      <i class="fas fa-fire-flame-curved" style="color:#0ff"></i>
+      <span id="totalCounter">0</span> <span>Contacts Joined</span>
+    </div>
+    <div class="glass-card" style="padding: 1rem; flex:1; min-width: 200px;">
+      <i class="fas fa-clock"></i> Recently Joined <i class="fas fa-user-astronaut"></i>
+      <ul id="recentUsersList" class="recent-list">
+        <li><i class="fas fa-spinner fa-pulse"></i> Loading...</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WhatsApp share button (public) -->
+  <div style="display: flex; justify-content: center; margin: 1rem 0;">
+    <button id="whatsappShareBtn" class="whatsapp-share"><i class="fab fa-whatsapp"></i> Share Nexa VCF on WhatsApp</button>
+  </div>
+
+  <!-- ADMIN PANEL (hidden) -->
+  <div id="adminPanel" class="admin-panel glass-card">
+    <h2><i class="fas fa-lock"></i> Admin Console <span style="font-size:0.8rem;">🔐</span></h2>
+    <div id="adminLoginSection">
+      <input type="password" id="adminPass" placeholder="Enter admin password" style="width: auto; display: inline-block; width: 200px;">
+      <button id="adminLoginBtn" class="btn-outline-cyan">Unlock Panel</button>
+      <p style="font-size:0.7rem; margin-top:0.5rem;">(default pass: adminNexa2025)</p>
+    </div>
+    <div id="adminContent" style="display: none; margin-top: 1.5rem;">
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button id="downloadVcfAdminBtn" class="btn-neon"><i class="fas fa-download"></i> Download Master VCF</button>
+        <button id="deleteAllContactsBtn" class="btn-outline-cyan" style="border-color:#f55; color:#f88;"><i class="fas fa-trash-alt"></i> Delete ALL Contacts</button>
+      </div>
+      <h3>All Contacts <span id="adminCountBadge"></span></h3>
+      <div style="overflow-x: auto;">
+        <table class="contacts-table" id="contactsTable">
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th style="width:80px">Action</th></tr>
+          </thead>
+          <tbody id="contactsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer>Nexa VCF — Encrypted VCF networking • secure & fast</footer>
+</div>
+
+<script>
+  // ---------- API base (auto detect) ----------
+  const API_BASE = window.location.origin;
+
+  // ---------- helpers ----------
+  const showFeedback = (msg, isError = false) => {
+    const el = document.getElementById('submitFeedback');
+    el.innerHTML = `<span style="color:${isError ? '#ff8888' : '#0ff'}"><i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}</span>`;
+    setTimeout(() => { if(el.innerHTML.includes(msg)) el.innerHTML = ''; }, 4000);
+  };
+
+  // format phone to kenya standard? validation +254...
+  const validateKenyanPhone = (phone) => {
+    let cleaned = phone.trim().replace(/\s+/g, '');
+    // allow +254... or 07... or 254...
+    const kenyaRegex = /^(?:\+254|0|254)?([7][0-9]{8})$/;
+    let match = cleaned.match(kenyaRegex);
+    if (match) {
+      // convert to +254XXXXXXXXX format without leading zero
+      let numberPart = match[1];
+      return `+254${numberPart}`;
+    }
+    // also check if already +2547xxxxxxxx exactly
+    if (/^\+2547\d{8}$/.test(cleaned)) return cleaned;
+    return null;
+  };
+
+  // fetch all data & update UI (counter, recent, admin table if visible)
+  async function refreshPublicUI() {
+    try {
+      const res = await fetch(`${API_BASE}/api/contacts`);
+      const contacts = await res.json();
+      const count = contacts.length;
+      document.getElementById('totalCounter').innerText = count;
+      // recently joined (last 5)
+      const recentList = [...contacts].reverse().slice(0,5);
+      const recentContainer = document.getElementById('recentUsersList');
+      if(recentContainer) {
+        if(recentList.length === 0) recentContainer.innerHTML = '<li>✨ No contacts yet. Be first!</li>';
+        else {
+          recentContainer.innerHTML = recentList.map(c => `<li><i class="fas fa-id-badge"></i> ${escapeHtml(c.name)} — ${escapeHtml(c.phone)}</li>`).join('');
+        }
+      }
+      // if admin panel is visible & logged in, refresh table
+      const adminContentDiv = document.getElementById('adminContent');
+      if(adminContentDiv && adminContentDiv.style.display === 'block') {
+        renderAdminTable(contacts);
+        document.getElementById('adminCountBadge').innerText = `(${count})`;
+      }
+    } catch(e) { console.warn(e); }
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;});}
+
+  async function renderAdminTable(contacts) {
+    const tbody = document.getElementById('contactsTableBody');
+    if(!tbody) return;
+    if(contacts.length ===0){
+      tbody.innerHTML = '<tr><td colspan="3">✨ No contacts stored.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = contacts.map(c => `
+      <tr>
+        <td>${escapeHtml(c.name)}</td>
+        <td>${escapeHtml(c.phone)}</td>
+        <td><button class="delete-btn" data-id="${c.id}"><i class="fas fa-user-minus"></i> Delete</button></td>
+      </tr>
+    `).join('');
+    // attach delete events
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = btn.getAttribute('data-id');
+        if(confirm('Delete this contact?')){
+          const delRes = await fetch(`${API_BASE}/api/admin/contacts/${id}`, { method: 'DELETE', headers: {'X-Admin-Token': localStorage.getItem('adminToken') || ''}});
+          if(delRes.ok) {
+            showFeedback('Contact deleted', false);
+            refreshPublicUI();
+          } else { alert('Failed or unauthorized');}
+        }
+      });
+    });
+  }
+
+  // submit contact
+  async function submitContact(name, rawPhone) {
+    if(!name.trim()){
+      showFeedback("Please enter your name", true); return false;
+    }
+    const phoneFixed = validateKenyanPhone(rawPhone);
+    if(!phoneFixed){
+      showFeedback("Invalid Kenyan number! Use +2547XXXXXXXX or 07XXXXXXXX", true); return false;
+    }
+    try{
+      const res = await fetch(`${API_BASE}/api/contacts`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name: name.trim(), phone: phoneFixed })
+      });
+      const data = await res.json();
+      if(res.ok){
+        showFeedback(`✅ ${data.message}`, false);
+        document.getElementById('userName').value = '';
+        document.getElementById('userPhone').value = '';
+        refreshPublicUI();
+        return true;
+      } else {
+        showFeedback(data.error || "Failed to add contact", true);
+        return false;
+      }
+    } catch(err){
+      showFeedback("Server error, try again", true);
+      return false;
+    }
+  }
+
+  // admin download VCF
+  async function downloadMasterVcf() {
+    const token = localStorage.getItem('adminToken');
+    if(!token) { alert("Admin session missing, login again"); return; }
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/download-vcf`, { headers: { 'X-Admin-Token': token } });
+      if(!res.ok) { alert("Unauthorized or error"); return; }
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nexa_contacts.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch(e){ alert("download failed");}
+  }
+
+  async function adminDeleteAll() {
+    const token = localStorage.getItem('adminToken');
+    if(!token){ alert("Admin login required"); return; }
+    if(!confirm("⚠️ DESTRUCTIVE: Delete ALL contacts permanently?")) return;
+    const res = await fetch(`${API_BASE}/api/admin/delete-all`, { method: 'DELETE', headers: { 'X-Admin-Token': token } });
+    if(res.ok){
+      showFeedback("All contacts erased", false);
+      refreshPublicUI();
+    } else { alert("Failed or unauthorized"); }
+  }
+
+  // admin login
+  function adminLogin() {
+    const pwd = document.getElementById('adminPass').value;
+    fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ password: pwd })
+    }).then(res => res.json()).then(data => {
+      if(data.success){
+        localStorage.setItem('adminToken', data.token);
+        document.getElementById('adminLoginSection').style.display = 'none';
+        document.getElementById('adminContent').style.display = 'block';
+        refreshPublicUI();
+      } else {
+        alert("Wrong password");
+      }
+    }).catch(()=>alert("Login error"));
+  }
+
+  function checkAdminAutoSession() {
+    const token = localStorage.getItem('adminToken');
+    if(token){
+      // verify with backend lightweight? we try to fetch admin data but show UI anyway?
+      fetch(`${API_BASE}/api/admin/verify`, { headers: { 'X-Admin-Token': token } })
+        .then(res => res.json()).then(data => {
+          if(data.valid){
+            document.getElementById('adminLoginSection').style.display = 'none';
+            document.getElementById('adminContent').style.display = 'block';
+            refreshPublicUI();
+          } else {
+            localStorage.removeItem('adminToken');
+          }
+        }).catch(()=>{});
+    }
+  }
+
+  // whatsapp share (page)
+  function shareWhatsApp() {
+    const text = `📇 Join Nexa VCF network! Share & grow your contacts. Submit your phone and become part of the community. 👉 ${window.location.href}`;
+    const waUrl = `https://wa.me/791079370?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // Event listeners & init
+  window.addEventListener('DOMContentLoaded', () => {
+    refreshPublicUI();
+
+    document.getElementById('submitContactBtn').addEventListener('click', () => {
+      const name = document.getElementById('userName').value;
+      const phone = document.getElementById('userPhone').value;
+      submitContact(name, phone);
+    });
+    document.getElementById('joinNowBtn').addEventListener('click', () => {
+      document.getElementById('userName').focus();
+      showFeedback("Fill your details & join the VCF network!", false);
+    });
+
+    // admin toggles
+    document.getElementById('adminLoginBtn').addEventListener('click', adminLogin);
+    document.getElementById('downloadVcfAdminBtn').addEventListener('click', downloadMasterVcf);
+    document.getElementById('deleteAllContactsBtn').addEventListener('click', adminDeleteAll);
+    document.getElementById('whatsappShareBtn').addEventListener('click', shareWhatsApp);
+
+    // show admin panel hidden but we can toggle? we provide secret link: double click on logo? but better to provide URL: /admin logic? we implement GET /admin path for showing? manual: add hidden hint
+    // allow navigation to /admin? at client side, we listen to hash? But easier: check if window.location.pathname === '/admin' reveals panel?
+    if(window.location.pathname === '/admin' || window.location.hash === '#admin'){
+      document.getElementById('adminPanel').classList.add('admin-visible');
+      document.getElementById('adminPanel').style.display = 'block';
+      checkAdminAutoSession();
+    } else {
+      // For simplicity: we also provide a secret way: click logo 5 times? but use /admin route reload? we'll also show a tiny text below:
+      const footer = document.querySelector('footer');
+      const adminHint = document.createElement('span');
+      adminHint.style.cursor = 'pointer';
+      adminHint.style.marginLeft = '12px';
+      adminHint.innerHTML = '🔒 admin';
+      adminHint.onclick = () => {
+        document.getElementById('adminPanel').style.display = 'block';
+        document.getElementById('adminPanel').classList.add('admin-visible');
+        checkAdminAutoSession();
+      };
+      footer.appendChild(adminHint);
+    }
+  });
+</script>
+</body>
+</html>
